@@ -1,0 +1,10 @@
+serviceAccount.json
+serviceAccount2.json
+*.key
+*.secret
+../../.env
+.env
+
+node_modules
+
+data/*

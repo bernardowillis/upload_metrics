@@ -1,0 +1,12 @@
+serviceAccount.json
+serviceAccount2.json
+*.key
+*.secret
+../../.env
+.env
+
+node_modules
+
+data/aiops_clean.csv
+data/aiops_sample_metrics_wide.csv
+data/ElevFormated.xlsx
