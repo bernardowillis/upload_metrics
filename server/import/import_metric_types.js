@@ -1,10 +1,9 @@
-// server/import/import_metric_types.js
+
 const fs = require("fs");
 const { parse } = require("csv-parse");
 const admin = require("firebase-admin");
 
-// CSV esperado con cabeceras EXACTAS (incluye @type):
-// Timestamp,Anomaly,Anomaly@type,Client_Name,Client_Name@type,Metric_Name,Metric_Name@type,Server_Name,Server_Name@type,Value,Value@type
+
 const CSV_PATH = process.argv[2] || "../../data/aiops_clean.csv";
 
 admin.initializeApp({ credential: admin.credential.applicationDefault() });
@@ -39,20 +38,20 @@ function assertValidPathSegment(label, segment, rowNum) {
 
     const metricName = row["Metric_Name"]; // EXACTO del CSV
     if (metricName == null || metricName === "") {
-      // Saltamos métricas vacías (si las hubiera)
+
       continue;
     }
 
-    // Evita re-escribir el mismo Metric_Name muchas veces
+
     if (seen.has(metricName)) continue;
     seen.add(metricName);
 
-    // Validar ID de documento (sin cambiar el valor)
+
     const docId = assertValidPathSegment("Metric_Name", metricName, rowNum);
 
     const docRef = db.collection("Metric_Types").doc(docId);
     batch.set(docRef, {
-      // Contenido solicitado: solo el Metric_Name, tal cual.
+
       Metric_Name: metricName,
     });
 
