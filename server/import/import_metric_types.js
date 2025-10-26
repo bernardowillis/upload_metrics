@@ -4,12 +4,12 @@ const { parse } = require("csv-parse");
 const admin = require("firebase-admin");
 
 
-const CSV_PATH = process.argv[2] || "../../data/aiops_clean.csv";
+const CSV_PATH = process.argv[2] || "../../data/aiops_firebase.csv";
 
 admin.initializeApp({ credential: admin.credential.applicationDefault() });
 const db = admin.firestore();
 
-// Valida que el segmento de path sea válido (Firestore no permite "/")
+
 function assertValidPathSegment(label, segment, rowNum) {
   if (segment == null || segment === "") {
     throw new Error(`[Row ${rowNum}] ${label} está vacío; no se puede crear documento.`);
@@ -20,7 +20,7 @@ function assertValidPathSegment(label, segment, rowNum) {
       `[Row ${rowNum}] ${label} contiene "/" (no permitido en IDs de Firestore): "${segment}"`
     );
   }
-  return segment; // sin normalizar: tal cual
+  return segment; 
 }
 
 (async () => {
@@ -28,15 +28,15 @@ function assertValidPathSegment(label, segment, rowNum) {
     .createReadStream(CSV_PATH)
     .pipe(parse({ columns: true, cast: false, trim: false }));
 
-  const seen = new Set(); // para evitar duplicados en memoria
+  const seen = new Set();
   let batch = db.batch();
   let count = 0;
-  let rowNum = 1; // header = 1
+  let rowNum = 1; //
 
   for await (const row of parser) {
     rowNum++;
 
-    const metricName = row["Metric_Name"]; // EXACTO del CSV
+    const metricName = row["Metric_Name"]; 
     if (metricName == null || metricName === "") {
 
       continue;

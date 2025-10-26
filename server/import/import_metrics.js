@@ -3,7 +3,7 @@ const { parse } = require("csv-parse");
 const admin = require("firebase-admin");
 
 
-const CSV_PATH = process.argv[2] || "../../data/aiops_clean.csv";
+const CSV_PATH = process.argv[2] || "../../data/aiops_firebase.csv";
 
 
 admin.initializeApp({ credential: admin.credential.applicationDefault() });

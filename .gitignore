@@ -1,5 +1,6 @@
 serviceAccount.json
 serviceAccount2.json
+serviceAccount3.json
 *.key
 *.secret
 ../../.env
@@ -8,5 +9,5 @@ serviceAccount2.json
 node_modules
 
 data/aiops_clean.csv
-data/aiops_sample_metrics_wide.csv
+data/aiops_firebase.csv
 data/ElevFormated.xlsx
